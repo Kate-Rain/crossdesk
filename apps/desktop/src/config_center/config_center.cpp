@@ -212,7 +212,8 @@ int ConfigCenter::Load() {
       strlen(signal_server_host_value) > 0) {
     signal_server_host_ = signal_server_host_value;
   } else {
-    signal_server_host_ = "";
+    // 首次启动 / 未配置时预置自建服务器地址，避免自建模式拿到空主机名
+    signal_server_host_ = signal_server_host_default_;
   }
   const char* signal_server_port_value =
       ini_->GetValue(section_, "signal_server_port", nullptr);
@@ -221,7 +222,7 @@ int ConfigCenter::Load() {
     signal_server_port_ =
         static_cast<int>(ini_->GetLongValue(section_, "signal_server_port", 0));
   } else {
-    signal_server_port_ = 0;
+    signal_server_port_ = server_port_default_;
   }
   enable_autostart_ =
       ini_->GetBoolValue(section_, "enable_autostart", enable_autostart_);
