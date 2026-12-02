@@ -104,6 +104,7 @@ jobs:
 
   build-linux:
     name: Build Linux (${{ matrix.arch }})
+    if: false  # 只需要 Windows 包
     needs: prepare-version
     runs-on: ${{ matrix.runner }}
     env:
@@ -224,6 +225,7 @@ jobs:
   # macOS
   build-macos:
     name: Build on macOS
+    if: false  # 只需要 Windows 包
     needs: prepare-version
     runs-on: ${{ matrix.runner }}
     env:
@@ -630,8 +632,8 @@ jobs:
   release:
     name: Publish Release
     if: startsWith(github.ref, 'refs/tags/v')
-    # fork: desktop only, iOS/Android signing keys absent
-    needs: [prepare-version, build-linux, build-macos, build-windows-x64]
+    # 只需要 Windows 安装包
+    needs: [prepare-version, build-windows-x64]
     runs-on: ubuntu-latest
     concurrency:
       group: publish-release-metadata
@@ -678,14 +680,6 @@ jobs:
       - name: Rename artifacts
         run: |
           mkdir -p release
-          cp artifacts/crossdesk-macos-x64-${{ needs.prepare-version.outputs.version }}/* release/crossdesk-macos-x64-${{ needs.prepare-version.outputs.version }}.pkg
-          cp artifacts/crossdesk-macos-arm64-${{ needs.prepare-version.outputs.version }}/* release/crossdesk-macos-arm64-${{ needs.prepare-version.outputs.version }}.pkg
-          for ARCH in amd64 arm64; do
-            for PACKAGE in crossdesk crossdesk-virtual-desktop-xfce; do
-              FILE="${PACKAGE}-linux-${ARCH}-${{ needs.prepare-version.outputs.version }}.deb"
-              cp "artifacts/crossdesk-linux-${ARCH}-${{ needs.prepare-version.outputs.version }}/${FILE}" "release/${FILE}"
-            done
-          done
           cp artifacts/crossdesk-win-x64-${{ needs.prepare-version.outputs.version }}/* release/crossdesk-win-x64-${{ needs.prepare-version.outputs.version }}.exe
           cp artifacts/crossdesk-win-x64-portable-${{ needs.prepare-version.outputs.version }}/* release/crossdesk-win-x64-portable-${{ needs.prepare-version.outputs.version }}.zip
 
