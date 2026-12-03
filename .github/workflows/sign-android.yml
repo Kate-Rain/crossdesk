@@ -16,6 +16,10 @@ on:
         required: true
       ANDROID_KEY_PASSWORD:
         required: true
+    outputs:
+      version:
+        description: "Signed APK artifact version"
+        value: ${{ jobs.sign.outputs.version }}
   workflow_dispatch:
     inputs:
       source_tag:
@@ -30,6 +34,8 @@ jobs:
   sign:
     name: Sign and verify Android APK
     runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     timeout-minutes: 15
     env:
       VERSION: ${{ inputs.version }}
