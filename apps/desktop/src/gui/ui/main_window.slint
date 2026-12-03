@@ -955,7 +955,6 @@ export component MainWindow inherits Window {
     }
     in property <[string]> privacy-mode-options;
     in-out property <int> privacy-mode-index: 0;
-    in property <[string]> turn-transport-options;
     in-out property <int> turn-mode-index: 1;
     in property <bool> lock-on-disconnect-available: false;
     in-out property <bool> lock-on-disconnect-enabled: false;
@@ -3506,7 +3505,7 @@ export component MainWindow inherits Window {
                                     x: parent.width - self.width - 12px; y: 4px; width: 228px;
                                     accessible-label: UiStrings.turn-transport;
                                     enabled: !root.settings-session-active && !root.ip-only-draft;
-                                    model: root.turn-transport-options;
+                                    model: [UiStrings.turn-off, UiStrings.turn-auto, UiStrings.turn-udp, UiStrings.turn-tcp];
                                     current-index <=> root.turn-mode-index;
                                 }
                             }
