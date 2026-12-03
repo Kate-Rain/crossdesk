@@ -158,6 +158,11 @@ inline int ApplyMainWindowStrings(
   strings.set_pause_video_when_minimized_hint(
       Text(localization::pause_video_when_minimized_hint[language]));
   strings.set_force_relay(Text(localization::force_relay[language]));
+  strings.set_turn_transport(Text(localization::turn_transport[language]));
+  strings.set_turn_off(Text(localization::turn_off[language]));
+  strings.set_turn_auto(Text(localization::turn_auto[language]));
+  strings.set_turn_udp(Text(localization::turn_udp[language]));
+  strings.set_turn_tcp(Text(localization::turn_tcp[language]));
   strings.set_self_hosted(
       Text(localization::self_hosted_server_config[language]));
   strings.set_autostart(Text(localization::enable_autostart[language]));
@@ -191,6 +196,15 @@ inline int ApplyMainWindowStrings(
   }
   window->set_privacy_mode_options(
       std::make_shared<slint::VectorModel<slint::SharedString>>(std::move(privacy_modes)));
+  // 顺序必须与 ConfigCenter::TURN_MODE 枚举值一致（0..3），选中下标即枚举值
+  std::vector<slint::SharedString> turn_options;
+  turn_options.emplace_back(localization::Literal("关闭中继（仅 P2P）", language));
+  turn_options.emplace_back(localization::Literal("自动（优先 UDP）", language));
+  turn_options.emplace_back(localization::Literal("仅 UDP", language));
+  turn_options.emplace_back(localization::Literal("仅 TCP", language));
+  window->set_turn_transport_options(
+      std::make_shared<slint::VectorModel<slint::SharedString>>(
+          std::move(turn_options)));
   strings.set_mute_local_audio(Text(localization::mute_local_audio[language]));
   strings.set_privacy_on_connect(Text(localization::privacy_on_connect[language]));
   strings.set_lock_on_disconnect(Text(localization::lock_on_disconnect[language]));

@@ -15441,6 +15441,76 @@
       "pt-BR": "Desligar monitores físicos",
       "tr": "Fiziksel ekranları kapat",
       "he": "כיבוי הצגים הפיזיים"
+    },
+    "中继传输方式": {
+      "zh-Hans": "中继传输方式",
+      "en": "Relay transport",
+      "ru": "Транспорт ретрансляции",
+      "zh-Hant": "中繼傳輸方式",
+      "ja": "リレー転送方式",
+      "ko": "릴레이 전송 방식",
+      "de": "Relay-Transport",
+      "fr": "Transport relais",
+      "es": "Transporte de retransmisión",
+      "pt-BR": "Transporte de retransmissão",
+      "tr": "Aktarma taşıma yöntemi",
+      "he": "אמצעי העברה של ממסר"
+    },
+    "自动（优先 UDP）": {
+      "zh-Hans": "自动（优先 UDP）",
+      "en": "Auto (UDP first)",
+      "ru": "Авто (сначала UDP)",
+      "zh-Hant": "自動（優先 UDP）",
+      "ja": "自動（UDP 優先）",
+      "ko": "자동(UDP 우선)",
+      "de": "Automatisch (UDP zuerst)",
+      "fr": "Auto (UDP d'abord)",
+      "es": "Automático (UDP primero)",
+      "pt-BR": "Automático (UDP primeiro)",
+      "tr": "Otomatik (önce UDP)",
+      "he": "אוטומטי (UDP תחילה)"
+    },
+    "仅 UDP": {
+      "zh-Hans": "仅 UDP",
+      "en": "UDP only",
+      "ru": "Только UDP",
+      "zh-Hant": "僅 UDP",
+      "ja": "UDP のみ",
+      "ko": "UDP만",
+      "de": "Nur UDP",
+      "fr": "UDP uniquement",
+      "es": "Solo UDP",
+      "pt-BR": "Somente UDP",
+      "tr": "Yalnızca UDP",
+      "he": "UDP בלבד"
+    },
+    "仅 TCP": {
+      "zh-Hans": "仅 TCP",
+      "en": "TCP only",
+      "ru": "Только TCP",
+      "zh-Hant": "僅 TCP",
+      "ja": "TCP のみ",
+      "ko": "TCP만",
+      "de": "Nur TCP",
+      "fr": "TCP uniquement",
+      "es": "Solo TCP",
+      "pt-BR": "Somente TCP",
+      "tr": "Yalnızca TCP",
+      "he": "TCP בלבד"
+    },
+    "关闭中继（仅 P2P）": {
+      "zh-Hans": "关闭中继（仅 P2P）",
+      "en": "Disable relay (P2P only)",
+      "ru": "Без ретрансляции (только P2P)",
+      "zh-Hant": "關閉中繼（僅 P2P）",
+      "ja": "リレー無効（P2P のみ）",
+      "ko": "릴레이 끄기(P2P만)",
+      "de": "Relay deaktiviert (nur P2P)",
+      "fr": "Relais désactivé (P2P seulement)",
+      "es": "Desactivar retransmisión (solo P2P)",
+      "pt-BR": "Desativar retransmissão (somente P2P)",
+      "tr": "Aktarmayı kapat (yalnızca P2P)",
+      "he": "השבת ממסר (P2P בלבד)"
     }
   },
   "desktop": {
@@ -15787,7 +15857,12 @@
     "swap_remote_ctrl_cmd": "控制 Windows 或 Linux 时互换 Ctrl 与 Command",
     "swap_remote_ctrl_cmd_hint": "控制 Windows 或 Linux 时，Command 对应 Ctrl，Control 对应 Win 或 Super。",
     "mute_local_audio": "仅在控制端播放音频",
-    "mute_local_audio_failed": "本机音频输出静音失败。请检查输出设备和系统音频录制权限。"
+    "mute_local_audio_failed": "本机音频输出静音失败。请检查输出设备和系统音频录制权限。",
+    "turn_transport": "中继传输方式",
+    "turn_auto": "自动（优先 UDP）",
+    "turn_udp": "仅 UDP",
+    "turn_tcp": "仅 TCP",
+    "turn_off": "关闭中继（仅 P2P）"
   },
   "slint": [
     "此端口已被占用，",

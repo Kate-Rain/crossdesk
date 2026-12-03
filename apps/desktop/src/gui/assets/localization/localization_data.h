@@ -1004,6 +1004,11 @@ inline constexpr NamedTranslation kNamedTranslations[] = {
   {"swap_remote_ctrl_cmd_hint", "控制 Windows 或 Linux 时，Command 对应 Ctrl，Control 对应 Win 或 Super。"},
   {"mute_local_audio", "仅在控制端播放音频"},
   {"mute_local_audio_failed", "本机音频输出静音失败。请检查输出设备和系统音频录制权限。"},
+  {"turn_transport", "中继传输方式"},
+  {"turn_auto", "自动（优先 UDP）"},
+  {"turn_udp", "仅 UDP"},
+  {"turn_tcp", "仅 TCP"},
+  {"turn_off", "关闭中继（仅 P2P）"},
 };
 inline constexpr const char* kSlintLiterals[] = {
   "此端口已被占用，",
@@ -1604,7 +1609,12 @@ inline constexpr const char* kSlintLiterals[] = {
   X(swap_remote_ctrl_cmd) \
   X(swap_remote_ctrl_cmd_hint) \
   X(mute_local_audio) \
-  X(mute_local_audio_failed)
+  X(mute_local_audio_failed) \
+  X(turn_transport) \
+  X(turn_auto) \
+  X(turn_udp) \
+  X(turn_tcp) \
+  X(turn_off)
 
 }  // namespace localization
 }  // namespace crossdesk

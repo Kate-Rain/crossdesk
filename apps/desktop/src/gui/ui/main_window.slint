@@ -154,6 +154,11 @@ export global UiStrings {
     in-out property <string> pause-video-when-minimized: "Pause video when minimized";
     in-out property <string> pause-video-when-minimized-hint: "Pause video reception when the control window is minimized to reduce local decoding resource usage.";
     in-out property <string> force-relay: "Force relay";
+    in-out property <string> turn-transport: "Relay transport";
+    in-out property <string> turn-off: "Disable relay (P2P only)";
+    in-out property <string> turn-auto: "Auto (UDP first)";
+    in-out property <string> turn-udp: "UDP only";
+    in-out property <string> turn-tcp: "TCP only";
     in-out property <string> self-hosted: "Self-hosted server";
     in-out property <string> autostart: "Start with system";
     in-out property <string> daemon: "Run in background";
@@ -950,6 +955,8 @@ export component MainWindow inherits Window {
     }
     in property <[string]> privacy-mode-options;
     in-out property <int> privacy-mode-index: 0;
+    in property <[string]> turn-transport-options;
+    in-out property <int> turn-mode-index: 1;
     in property <bool> lock-on-disconnect-available: false;
     in-out property <bool> lock-on-disconnect-enabled: false;
     in-out property <bool> trusted-devices-only: false;
@@ -3463,7 +3470,7 @@ export component MainWindow inherits Window {
                             }
                         }
                         SettingsGroup {
-                            title: GalleryStrings.texts[116]; rows: 5 + ((root.ip-only-draft || !root.can-change-ip-only) ? 2 : 0);
+                            title: GalleryStrings.texts[116]; rows: 6 + ((root.ip-only-draft || !root.can-change-ip-only) ? 2 : 0);
                             SettingsToggleRow {
                                 label: GalleryStrings.texts[117];
                                 checked <=> root.ip-direct-enabled-draft;
@@ -3491,6 +3498,18 @@ export component MainWindow inherits Window {
                                 enabled: root.ip-direct-enabled-draft;
                             }
                             SettingsToggleRow { label: UiStrings.force-relay; checked <=> root.force-relay-enabled; enabled: !root.settings-session-active && !root.ip-only-draft; }
+                            SettingsRow {
+                                label: UiStrings.turn-transport;
+                                label-reserve: turn-transport-select.width + 28px;
+                                enabled: !root.settings-session-active && !root.ip-only-draft;
+                                turn-transport-select := SettingsSelect {
+                                    x: parent.width - self.width - 12px; y: 4px; width: 228px;
+                                    accessible-label: UiStrings.turn-transport;
+                                    enabled: !root.settings-session-active && !root.ip-only-draft;
+                                    model: root.turn-transport-options;
+                                    current-index <=> root.turn-mode-index;
+                                }
+                            }
                             SettingsToggleRow {
                                 label: UiStrings.self-hosted;
                                 label-reserve: self-host-edit.width + 84px;

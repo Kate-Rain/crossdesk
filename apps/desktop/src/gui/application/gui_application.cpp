@@ -1860,6 +1860,7 @@ void GuiApplication::ResetSettingsUi(bool gallery_window) {
         main->global<ui::LanStrings>().invoke_error_message(UiText(error.what())));
   }
   main->set_force_relay_enabled(config_center_->IsForceRelay());
+  main->set_turn_mode_index(static_cast<int>(config_center_->GetTurnMode()));
   main->set_self_hosted_enabled(enable_self_hosted_);
 #ifdef _WIN32
   // The machine setting can also be changed by the CLI or another admin.
@@ -5773,6 +5774,12 @@ bool GuiApplication::PersistSettingsFromUi(bool gallery_window) {
   }
   config_center_->SetForceRelay(main->get_force_relay_enabled());
   main->set_force_relay_enabled(config_center_->IsForceRelay());
+  // 下拉下标与 TURN_MODE 枚举一一对应（0..3），越界则保持旧配置
+  const int turn_mode_index = main->get_turn_mode_index();
+  if (turn_mode_index >= 0 && turn_mode_index <= 3) {
+    config_center_->SetTurnMode(
+        static_cast<ConfigCenter::TURN_MODE>(turn_mode_index));
+  }
 #if !defined(__OHOS__)
   bool identity_ready = true;
 #ifdef _WIN32
