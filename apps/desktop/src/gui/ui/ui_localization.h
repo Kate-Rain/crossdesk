@@ -197,11 +197,12 @@ inline int ApplyMainWindowStrings(
   window->set_privacy_mode_options(
       std::make_shared<slint::VectorModel<slint::SharedString>>(std::move(privacy_modes)));
   // 顺序必须与 ConfigCenter::TURN_MODE 枚举值一致（0..3），选中下标即枚举值
+  // 用生成的文案数组（而非 Literal 查表），避免下拉项为空
   std::vector<slint::SharedString> turn_options;
-  turn_options.emplace_back(localization::Literal("关闭中继（仅 P2P）", language));
-  turn_options.emplace_back(localization::Literal("自动（优先 UDP）", language));
-  turn_options.emplace_back(localization::Literal("仅 UDP", language));
-  turn_options.emplace_back(localization::Literal("仅 TCP", language));
+  turn_options.emplace_back(localization::turn_off[language]);
+  turn_options.emplace_back(localization::turn_auto[language]);
+  turn_options.emplace_back(localization::turn_udp[language]);
+  turn_options.emplace_back(localization::turn_tcp[language]);
   window->set_turn_transport_options(
       std::make_shared<slint::VectorModel<slint::SharedString>>(
           std::move(turn_options)));
