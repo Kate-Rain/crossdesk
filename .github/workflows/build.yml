@@ -416,7 +416,6 @@ jobs:
   # Android (also available as a standalone workflow)
   build-android:
     name: Build Android
-    if: false  # fork: 只出桌面三平台
     uses: ./.github/workflows/build-android.yml
     with:
       patch: ${{ inputs.patch || '0' }}
@@ -632,8 +631,8 @@ jobs:
   release:
     name: Publish Release
     if: startsWith(github.ref, 'refs/tags/v')
-    # 只需要 Windows 安装包
-    needs: [prepare-version, build-windows-x64]
+    # Windows 安装包 + Android APK
+    needs: [prepare-version, build-windows-x64, build-android]
     runs-on: ubuntu-latest
     concurrency:
       group: publish-release-metadata
@@ -682,6 +681,7 @@ jobs:
           mkdir -p release
           cp artifacts/crossdesk-win-x64-${{ needs.prepare-version.outputs.version }}/* release/crossdesk-win-x64-${{ needs.prepare-version.outputs.version }}.exe
           cp artifacts/crossdesk-win-x64-portable-${{ needs.prepare-version.outputs.version }}/* release/crossdesk-win-x64-portable-${{ needs.prepare-version.outputs.version }}.zip
+          cp artifacts/crossdesk-android-arm64-debug-${{ needs.build-android.outputs.version }}/*.apk release/
 
       - name: List release files
         run: ls -lh release/

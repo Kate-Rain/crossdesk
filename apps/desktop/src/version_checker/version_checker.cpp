@@ -107,6 +107,14 @@ void ConfigureLinuxCaCerts(httplib::Client* cli) {
 }  // namespace
 
 std::optional<VersionInfo> CheckUpdate() {
+  // 自建部署：不再向官方 version.crossdesk.cn 检查更新，否则朋友装到
+  // 官方包后预置的服务器地址会被冲掉。改 true 即恢复官方检查。
+  static constexpr bool kCheckOfficialUpdates = false;
+  if (!kCheckOfficialUpdates) {
+    LOG_INFO("Update check disabled for self-hosted build");
+    return std::nullopt;
+  }
+
   httplib::Client cli("https://version.crossdesk.cn");
 
   cli.set_connection_timeout(5);
